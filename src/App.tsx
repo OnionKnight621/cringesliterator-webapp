@@ -26,6 +26,7 @@ import { languageType } from "./utils/langIdentifyer";
 import { deleteItem, getAllItems, storeItem } from "./utils/localStorage";
 import MemoryBox from "./components/MemoryBox";
 import { saveToClipboard } from "./utils/clipboard";
+import Thematicimages from "./components/ThematicImages";
 
 export type memory = {
   id: string;
@@ -108,7 +109,9 @@ const App = () => {
         spacing={2}
         sx={{ marginTop: "2rem", justifyContent: "center" }}
       >
-        <Grid item xs={11} sm={10} md={3}></Grid>
+        <Grid item xs={11} sm={10} md={3}>
+          <Thematicimages />
+        </Grid>
         <Grid item xs={11} sm={10} md={6}>
           <Box
             sx={{
@@ -171,7 +174,14 @@ const App = () => {
                 <Add />
               </IconButton>
             )}
-            <span>Symbols: {outputData.length < 500 ? outputData.length : <span style={{color: 'red'}}>{outputData.length}</span> }</span>
+            <span>
+              Symbols:{" "}
+              {outputData.length < 500 ? (
+                outputData.length
+              ) : (
+                <span style={{ color: "red" }}>{outputData.length}</span>
+              )}
+            </span>
           </Box>
         </Grid>
         <Grid item xs={11} sm={10} md={3}>
