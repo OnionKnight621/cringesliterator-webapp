@@ -28,6 +28,10 @@ import { languageType } from "./utils/langIdentifyer";
 import { deleteItem, getAllItems, storeItem } from "./utils/localStorage";
 import MemoryBox from "./components/MemoryBox";
 import { saveToClipboard } from "./utils/clipboard";
+import Snow from "./components/Snow";
+
+// Dec, Jan, Feb (getMonth is zero-based)
+const isWinter = [11, 0, 1].includes(new Date().getMonth());
 
 export type memory = {
   id: string;
@@ -110,6 +114,7 @@ const App = () => {
 
   return (
     <ThemeProvider theme={theme}>
+      {isWinter && <Snow />}
       <Grid
         container
         spacing={2}
