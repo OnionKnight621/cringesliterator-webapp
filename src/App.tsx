@@ -9,6 +9,8 @@ import {
   Grid,
   SxProps,
   Theme,
+  Switch,
+  FormControlLabel,
 } from "@mui/material";
 import { Add } from "@mui/icons-material";
 
@@ -26,7 +28,7 @@ import { languageType } from "./utils/langIdentifyer";
 import { deleteItem, getAllItems, storeItem } from "./utils/localStorage";
 import MemoryBox from "./components/MemoryBox";
 import { saveToClipboard } from "./utils/clipboard";
-import Thematicimages from "./components/ThematicImages";
+import ThematicImages from "./components/ThematicImages";
 
 export type memory = {
   id: string;
@@ -45,15 +47,20 @@ const App = () => {
   const [inputData, setInputData] = useState("");
   const [outputData, setOutputData] = useState("");
   const [memories, setMemories] = useState<[] | memory[]>([]);
+  const [madnessChecked, setMadnessChecked] = useState(false);
+
+  const handleMadnessSwitchChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    setMadnessChecked(event.target.checked);
+  };
 
   useEffect(() => {
     setMemories(getAllItems());
   }, []);
 
   const handleActionClick = (clipboardSave = true) => {
-    let processedData: string;
-
-    processedData = transliterate(inputData, language);
+    const processedData = transliterate(inputData, language);
 
     if (clipboardSave) saveToClipboard(processedData);
     setOutputData(processedData);
@@ -110,7 +117,7 @@ const App = () => {
         sx={{ marginTop: "2rem", justifyContent: "center" }}
       >
         <Grid item xs={11} sm={10} md={3}>
-          <Thematicimages />
+          <ThematicImages />
         </Grid>
         <Grid item xs={11} sm={10} md={6}>
           <Box
@@ -166,22 +173,36 @@ const App = () => {
               maxRows={8}
               minRows={3}
             ></TextField>
-            {outputData && (
-              <IconButton
-                sx={{ float: "right", bottom: "2.5rem" }}
-                onClick={handleAddButton}
-              >
-                <Add />
-              </IconButton>
-            )}
-            <span>
-              Symbols:{" "}
-              {outputData.length < 500 ? (
-                outputData.length
-              ) : (
-                <span style={{ color: "red" }}>{outputData.length}</span>
+
+            <Box>
+              {outputData && (
+                <IconButton
+                  sx={{ float: "right", bottom: "2.5rem" }}
+                  onClick={handleAddButton}
+                >
+                  <Add />
+                </IconButton>
               )}
-            </span>
+              <span>
+                Symbols:{" "}
+                {outputData.length < 500 ? (
+                  outputData.length
+                ) : (
+                  <span style={{ color: "red" }}>{outputData.length}</span>
+                )}
+              </span>
+            </Box>
+            <FormControlLabel
+              sx={{ position: "relative", top: "3rem", height: 0 }}
+              label="madness"
+              control={
+                <Switch
+                  checked={madnessChecked}
+                  onChange={handleMadnessSwitchChange}
+                  color="secondary"
+                />
+              }
+            />
           </Box>
         </Grid>
         <Grid item xs={11} sm={10} md={3}>
