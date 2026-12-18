@@ -21,8 +21,8 @@ importers:
         specifier: ^5.13.5
         version: 5.18.0(@emotion/react@11.14.0(@types/react@18.3.33)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.33)(react@18.3.1))(@types/react@18.3.33)(react@18.3.1))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       cringesliterator:
-        specifier: 0.3.1
-        version: 0.3.1
+        specifier: ^0.4.4
+        version: 0.4.4
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -700,8 +700,8 @@ packages:
     resolution: {integrity: sha512-AdmX6xUzdNASswsFtmwSt7Vj8po9IuqXm0UXz7QKPuEUmPB4XyjGfaAr2PSuELMwkRMVH1EpIkX5bTZGRB3eCA==}
     engines: {node: '>=10'}
 
-  cringesliterator@0.3.1:
-    resolution: {integrity: sha512-emD8C/5AM4jYSVFva3sBgf+cCXIU3YOqoUUsceDOTsde4LKD9yJq4jeQMi8PXqaQ4RlpzL0THYyZVms6V3B96A==}
+  cringesliterator@0.4.4:
+    resolution: {integrity: sha512-TKcmm9uIcy/dy/i9057H7eHVZYN5tNArs0rir+BQ+wekN/jOv2VGew9L0m28AQtSXdudZ7T2pwqfbap944VBfw==}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -2027,7 +2027,7 @@ snapshots:
       path-type: 4.0.0
       yaml: 1.10.3
 
-  cringesliterator@0.3.1: {}
+  cringesliterator@0.4.4: {}
 
   cross-spawn@7.1.2:
     dependencies:
