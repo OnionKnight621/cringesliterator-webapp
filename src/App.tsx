@@ -28,7 +28,6 @@ import { languageType } from "./utils/langIdentifyer";
 import { deleteItem, getAllItems, storeItem } from "./utils/localStorage";
 import MemoryBox from "./components/MemoryBox";
 import { saveToClipboard } from "./utils/clipboard";
-import ThematicImages from "./components/ThematicImages";
 
 export type memory = {
   id: string;
@@ -116,9 +115,8 @@ const App = () => {
         spacing={2}
         sx={{ marginTop: "2rem", justifyContent: "center" }}
       >
-        <Grid item xs={11} sm={10} md={3}>
-          <ThematicImages />
-        </Grid>
+        {/* empty spacer keeps the main box centred on desktop */}
+        <Grid item md={3} sx={{ display: { xs: "none", md: "block" } }} />
         <Grid item xs={11} sm={10} md={6}>
           <Box
             sx={{
