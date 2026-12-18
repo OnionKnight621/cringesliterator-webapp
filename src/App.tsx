@@ -194,7 +194,7 @@ const App = () => {
             </Box>
             <FormControlLabel
               sx={{ position: "relative", top: "3rem", height: 0 }}
-              label="madness"
+              label=""
               control={
                 <Switch
                   checked={madnessChecked}
